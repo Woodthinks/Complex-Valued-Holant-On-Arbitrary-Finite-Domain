@@ -1,20 +1,27 @@
-# Lean proof of the #P-hardness direction
+# Complex-valued Holant on finite domains in Lean
 
-This project formalizes the hardness implication for the directed two-loop test on a finite, nonempty domain. It accompanies the [dichotomy paper](../dichotomy.pdf), especially the four-port formulation in Theorem 1.5. Each alphabet is a finite list of ordered signatures of arbitrary arities with complex algebraic entries.
+This project accompanies the [dichotomy paper](../dichotomy.pdf). It formalizes the directed four-port test on a finite nonempty domain with a finite alphabet of ordered signatures of arbitrary arity and complex algebraic weights.
 
-**Release scope.** Only the #P-hardness direction is complete. The token budget for this release was spent on that direction. The implication `Directed.Passes F → Easy F` remains open in this formalization. The equivalence between all criteria in the paper and their uniform decidability are outside this release.
+**Scope.** The hardness implication is complete for every such domain. Both implications are proved on one-element domains. The general polynomial-time direction remains open in this formalization. The exact remaining statement is `Holant.full_iff_easy` in [HardAlternative.lean](Holant/HardAlternative.lean).
 
-## Main results
+## Results
 
-Import `Holant` to use the following theorems from [HardAlternative.lean](Holant/HardAlternative.lean).
+After `import Holant`, the following results are available.
 
-| Theorem | Statement |
+| Result | Content |
 | --- | --- |
-| `Holant.hard_on_covers` | For any four-port gadget `G` failing the directed base test, evaluation restricted to covers of that same gadget is #P-hard. |
-| `Holant.hard_alternative` | If `F` fails the test, exact evaluation is #P-hard and a single failing gadget witnesses hardness on its covers. |
-| `Holant.full_iff_easy` | The remaining implication for every passing alphabet is equivalent to the proposition `FullDichotomy`. |
+| [`Holant.hard_on_covers`](Holant/HardAlternative.lean) | Each failing four-port gadget witnesses hardness on its own family of covers. |
+| [`Holant.hard_alternative`](Holant/HardAlternative.lean) | An alphabet failing the directed test is #P-hard, with a single gadget witnessing the failure. |
+| [`Holant.Directed.finite_gadget_tests`](Holant/BouquetPassingHull.lean) | At a fixed alphabet format, a finite list of tests suffices simultaneously for all complex tables of that format. This is an existence theorem. |
+| [`Holant.Many.whole_of_directed`](Holant/BouquetPassingHull.lean) | Directed passing implies the structural condition `Many.Whole`. |
+| [`Holant.one_state_dichotomy`](Holant/MachineOneState.lean) | Every algebraic alphabet on a one-element domain satisfies `DichotomyFor`, including alphabets with nullary signatures. |
+| [`Holant.full_iff_easy`](Holant/HardAlternative.lean) | `FullDichotomy` is equivalent to proving `Directed.Passes F → Easy F` for every alphabet in scope. |
 
 For the local statement, fix the gadget before the input to the reduction is given. A cover is specified by its sheet count and two permutations, one for each loop. [Covers.lean](Holant/Covers.lean) constructs the resulting instance. [Oracle.lean](Holant/Oracle.lean) defines counting verifiers and polynomial-time Turing reductions on bit strings, including the cost of oracle answers. [Encoding.lean](Holant/Encoding.lean) specifies the input and exact rational-coordinate encodings.
+
+## Polynomial-time direction
+
+[MachineLivePortProduct](Holant/MachineLivePortProduct.lean) separates the port-product case of a live input. [MachineJointConditions](Holant/MachineJointConditions.lean) gives sufficient conditions for registered support and pure-cycle tests to certify a common table. [MachineTerminalJointProduction](Holant/MachineTerminalJointProduction.lean) constructs one block family for the contraction and both tests, given the local comparisons, naming and access hypotheses. [ResidueTerminalSum](Holant/ResidueTerminalSum.lean) reconstructs the total from the sector values. The remaining task is to construct and evaluate these data uniformly from every passing input within the polynomial time bound. The declaration [`FullDichotomy`](Holant/Dichotomy.lean) specifies the goal.
 
 ## Checking the proof
 
@@ -26,11 +33,11 @@ lake build
 lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
 ```
 
-[Audit.lean](Audit.lean) checks the transitive axiom dependencies of every declaration in the imported Holant modules, including generated declarations. It rejects new project axioms and allows only `propext`, `Classical.choice`, and `Quot.sound`. It also prints the types and axiom dependencies of the three results above. The release audit covered 380 modules including the entry point, with 8,334 declarations.
+[Audit.lean](Audit.lean) checks the transitive axiom dependencies of every declaration in the imported Holant modules, including generated declarations. It rejects new project axioms and allows only `propext`, `Classical.choice`, and `Quot.sound`. The [audit output](AUDIT.txt) records an incremental check of this release, including its entry point.
 
 For a fresh build of all project sources in a temporary directory, run `python verify.py -j 2` after installing the dependencies and obtaining the Mathlib cache. The script requires Python 3.10 or newer. It checks the import graph, treats warnings as errors and runs the audit. Use `-j 1` on machines with limited memory.
 
-## Reading the proof
+## Reading the hardness proof
 
 1. [Network](Holant/Network.lean), [Criterion](Holant/Criterion.lean) and [Dichotomy](Holant/Dichotomy.lean) define the counting problem, the directed test and the hardness predicates.
 2. [AlgebraicMinimum](Holant/AlgebraicMinimum.lean) selects an algebraic balanced representative. [SpecializationDefect](Holant/SpecializationDefect.lean) and [ChannelTestChoi](Holant/ChannelTestChoi.lean) turn a failed marginal identity into an algebraic obstruction on the original wires.

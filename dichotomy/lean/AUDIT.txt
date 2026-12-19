@@ -1,0 +1,37 @@
+Lean 4.34.1, 2026-12-19
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Incremental import and transitive axiom audit, including Holant.lean.
+Flags: -DautoImplicit=false -DwarningAsError=true
+Run python verify.py -j 2 for a fresh build of the project sources.
+
+Checked 2543 modules, 34451 declarations, 22100 theorem declarations (including generated auxiliaries).
+Holant.hard_on_covers {D : Type} [Fintype D] [DecidableEq D] [Nonempty D] {F : Holant.Alphabet D} (G : Holant.Gadget F)
+  (hf : ¬Holant.Directed.PassesBase (Holant.Diagram.eval G)) : Holant.HardRestriction G
+'Holant.hard_on_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Holant.hard_alternative {D : Type} [Fintype D] [DecidableEq D] [Nonempty D] {F : Holant.Alphabet D}
+  (hf : ¬Holant.Directed.Passes F) :
+  Holant.Difficult F ∧ ∃ G, ¬Holant.Directed.PassesBase (Holant.Diagram.eval G) ∧ Holant.HardRestriction G
+'Holant.hard_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Holant.full_iff_easy :
+  Holant.FullDichotomy ↔
+    ∀ (D : Type) [inst : Fintype D] [inst_1 : DecidableEq D] [Nonempty D] (F : Holant.Alphabet D),
+      Holant.Directed.Passes F → Holant.Easy F
+'Holant.full_iff_easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Holant.one_state_dichotomy {D : Type} [Fintype D] [DecidableEq D] [Unique D] (F : Holant.Alphabet D) :
+  Holant.DichotomyFor F
+'Holant.one_state_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Holant.Directed.finite_passes_tests {D : Type} [Fintype D] [DecidableEq D] [Nonempty D] (F : Holant.Alphabet D) :
+  ∃ S, Holant.Directed.Passes F ↔ ∀ G ∈ S, Holant.Directed.PassesBase (Holant.Diagram.eval G)
+'Holant.Directed.finite_passes_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Holant.Many.whole_of_directed {D : Type} [Fintype D] [DecidableEq D] [Nonempty D] {F : Holant.Alphabet D}
+  (h : Holant.Directed.Passes F) : Holant.Many.Whole F
+'Holant.Many.whole_of_directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Extension.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Blocks.jointTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Routing.Panel.terminalRoute_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Quadratic.Mixed.WeylNetwork.Fibre.Placed.clear_iff_joint_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Holant.Oracle.Routing.terminal_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Channel.Filtration.Data.terminalSectorValue_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Modular.with_fixed_probe' depends on axioms: [propext, Classical.choice, Quot.sound]

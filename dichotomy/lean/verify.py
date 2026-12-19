@@ -107,4 +107,4 @@ with tempfile.TemporaryDirectory(prefix="holant-check-") as work:
                 done += 1
                 print(f"[{done}/{total}] {name}", flush=True)
     print(run(args.lean, "-DautoImplicit=false", "-DwarningAsError=true", "Audit.lean"))
-print("Hardness build and transitive axiom audit passed.")
+print("Holant source build and transitive axiom audit passed.")

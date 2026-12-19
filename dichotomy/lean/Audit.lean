@@ -24,7 +24,7 @@ run_cmd do
       for ax in axs do
         unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
           throwError "Unapproved dependency of {n} on {ax}"
-  if modules != 380 then throwError "Unexpected module count: {modules}"
+  if modules != 2543 then throwError "Unexpected module count: {modules}"
   if thms == 0 then throwError "No project theorem was visited"
   logInfo m!"Checked {modules} modules, {declarations} declarations, {thms} theorem declarations (including generated auxiliaries)."
 
@@ -34,3 +34,16 @@ run_cmd do
 #print axioms Holant.hard_alternative
 #check Holant.full_iff_easy
 #print axioms Holant.full_iff_easy
+#check Holant.one_state_dichotomy
+#print axioms Holant.one_state_dichotomy
+#check Holant.Directed.finite_passes_tests
+#print axioms Holant.Directed.finite_passes_tests
+#check Holant.Many.whole_of_directed
+#print axioms Holant.Many.whole_of_directed
+#print axioms Holant.Oracle.Extension.extend
+#print axioms Holant.Oracle.Blocks.jointTerminal
+#print axioms Holant.Oracle.Routing.Panel.terminalRoute_good
+#print axioms Holant.Quadratic.Mixed.WeylNetwork.Fibre.Placed.clear_iff_joint_cycles
+#print axioms Holant.Oracle.Routing.terminal_sum_eq
+#print axioms Holant.Channel.Filtration.Data.terminalSectorValue_change
+#print axioms Holant.Oracle.Modular.with_fixed_probe

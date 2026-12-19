@@ -1,4 +1,77 @@
+import Holant.BouquetPassingHull
+import Holant.ChannelBundlePower
+import Holant.ChannelFlagBooksUnit
+import Holant.ChannelFlagGaussModel
+import Holant.ChannelFlagRegisteredCoverUnits
+import Holant.ChannelFlagRegisteredPairedChart
+import Holant.ChannelPowerWitness
+import Holant.ChannelUniformGap
+import Holant.ClassicalFiniteNormalizer
+import Holant.ClassicalRouteNamedHistory
+import Holant.ClassicalRouteNativeGuideReturn
+import Holant.ClassicalRoutePrimalLifts
+import Holant.ClassicalRouteProductGaugeLift
+import Holant.ClassicalRouteRegroupedCatalog
+import Holant.ClassicalRouteSpecializesNative
+import Holant.ClassicalSiteValue
+import Holant.ClassicalTerminalIdentityLines
+import Holant.CookBouquet
+import Holant.DichotomyTractable
+import Holant.Example
 import Holant.HardAlternative
+import Holant.MachineFibreTerminalAnswer
+import Holant.MachineFrameSelect
+import Holant.MachineNormalThreshold
+import Holant.MachineNumberField
+import Holant.MachineOneState
+import Holant.MachinePhase
+import Holant.MachinePureResidual
+import Holant.MachineRegisteredBond
+import Holant.MachineRegisteredFibreSupport
+import Holant.MachineRegisteredLocalValues
+import Holant.MachineRegisteredPadFrame
+import Holant.MachineRelayPairedWire
+import Holant.MachineRouteActualNative
+import Holant.MachineScanExactProbe
+import Holant.MachineStackCertificate
+import Holant.MachineTM2Run
+import Holant.MachineTerminalNativeProbe
+import Holant.MachineTerminalPackets
+import Holant.MachineTransportFrameSize
+import Holant.MachineWiringMapped
+import Holant.ManyFourPortSpectrum
+import Holant.PackedMachineEvaluation
+import Holant.PackedRecoveredTyped
+import Holant.PackedSectorProduct
+import Holant.PackedTerminalJointContraction
+import Holant.PackedTerminalTrace
+import Holant.Reduction
+import Holant.ResidueOrderedMagnitude
+import Holant.ResidueScanFixedProbe
+import Holant.ResidueTerminalRouteTables
+import Holant.ResidueTerminalSum
+import Holant.ScalarBookPairLift
+import Holant.ScalarCoverBookData
+import Holant.ScalarCoverBookProduct
+import Holant.ScalarCoverFibreCoordinateReads
+import Holant.ScalarCoverFibreMap
+import Holant.ScalarCoverIntegralFibreData
+import Holant.ScalarCoverRegisteredNativeRead
+import Holant.ScalarCoverRelays
+import Holant.ScalarCoverRouteCoordinates
+import Holant.ScalarCoverRouteMatrixHEq
+import Holant.ScalarCoverSeparated
+import Holant.ScalarCoverUnits
+import Holant.ScalarLocalLineSupport
+import Holant.ScalarPairedCyclePeriod
+import Holant.ScalarPairedView
+import Holant.ScalarProbeParseval
+import Holant.ScalarSectorIndex
+import Holant.ScalarUniformFrames
+import Holant.SixCommuting
+import Holant.ZariskiAnalytic
 
-/-! The hardness direction for the directed four-port test.
-See Holant.hard_on_covers and Holant.hard_alternative. -/
+/-! Formal results for complex-valued Holant on finite domains.
+The directed hardness implication is proved in HardAlternative.
+MachineOneState gives the one-state dichotomy. See the README for the
+scope of the structural results and the remaining uniform evaluation goal. -/
