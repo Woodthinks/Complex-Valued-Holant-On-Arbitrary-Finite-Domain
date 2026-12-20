@@ -42,3 +42,9 @@ For a fresh build of all project sources in a temporary directory, run `python v
 1. [Network](Holant/Network.lean), [Criterion](Holant/Criterion.lean) and [Dichotomy](Holant/Dichotomy.lean) define the counting problem, the directed test and the hardness predicates.
 2. [AlgebraicMinimum](Holant/AlgebraicMinimum.lean) selects an algebraic balanced representative. [SpecializationDefect](Holant/SpecializationDefect.lean) and [ChannelTestChoi](Holant/ChannelTestChoi.lean) turn a failed marginal identity into an algebraic obstruction on the original wires.
 3. [GridTransfer](Holant/GridTransfer.lean), [RankRule](Holant/RankRule.lean) and [CookRank](Holant/CookRank.lean) implement interpolation and rank reduction. [PlacementChannel](Holant/PlacementChannel.lean) transfers hardness to the fixed cover oracle. [HardAlternative](Holant/HardAlternative.lean) assembles the two hardness results.
+
+## Citation and license
+
+If you use this formalization, please cite Yuxuan Zhou's [*A Dichotomy for Complex-Valued Holant Problems on Every Finite Domain*](../dichotomy.pdf) (2026). See [CITATION.cff](../../CITATION.cff) for citation metadata.
+
+The original Lean code, verification scripts, and documentation in this directory are licensed under the [Apache License 2.0](../../LICENSE). The manuscripts are excluded. See [NOTICE](../../NOTICE) for details.

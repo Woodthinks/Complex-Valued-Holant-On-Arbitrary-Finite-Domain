@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this Lean formalization, please cite the accompanying paper by Yuxuan Zhou."
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/Woodthinks/Complex-Valued-Holant-On-Arbitrary-Finite-Domain"
+title: "Formal developments for Complex-Valued Holant on Arbitrary Finite Domains"
+authors:
+  - family-names: Zhou
+    given-names: Yuxuan
+preferred-citation:
+  type: unpublished
+  title: "A Dichotomy for Complex-Valued Holant Problems on Every Finite Domain"
+  authors:
+    - family-names: Zhou
+      given-names: Yuxuan
+  year: 2026

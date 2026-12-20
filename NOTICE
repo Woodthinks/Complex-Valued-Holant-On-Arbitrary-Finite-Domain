@@ -1,0 +1,16 @@
+Complex-Valued Holant on Arbitrary Finite Domains
+Copyright 2026 Yuxuan Zhou
+
+The Apache License, Version 2.0 applies to the original Lean source code,
+verification scripts, and documentation of the Lean project in
+dichotomy/lean/.
+
+Yuxuan Zhou retains copyright in both manuscripts in this repository.
+The software license excludes the following papers, including their
+PDFs, LaTeX sources, and bibliographies:
+
+  A Dichotomy for Complex-Valued Holant Problems on Every Finite Domain
+  A Classification Framework for Complex-Valued Holant Problems on Arbitrary Finite Fields
+
+External dependencies, including Lean and Mathlib, retain their own
+licenses and copyright notices.
