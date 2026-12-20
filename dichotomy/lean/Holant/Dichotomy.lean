@@ -4,9 +4,9 @@ import Holant.Bouquet
 
 /-! The computational statement for the directed bouquet test.
 
-'FullDichotomy' is the goal, declared as a proposition. The theorem 'assemble'
-exhibits its two outstanding inputs separately. Neither input is a global
-assumption. The last theorem supplies a closed instance of 'DichotomyFor'. -/
+`FullDichotomy` is the general goal. `HardAlternative.lean` proves the hard
+branch and reduces the goal to the tractable branch. `MachineOneState.lean`
+proves `DichotomyFor` for arbitrary algebraic weights on a one-element domain. -/
 
 set_option autoImplicit false
 noncomputable section

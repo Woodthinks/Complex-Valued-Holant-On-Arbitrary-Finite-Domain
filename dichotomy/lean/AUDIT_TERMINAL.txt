@@ -1,0 +1,109 @@
+Lean 4.34.1
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+CountingLib ca1db2cbcb3119cdfe7f50ff5aa7cc073cb34680
+
+Kernel replay of the dependency closure of Compatibility.LinearProgramming.Full
+PASS 4127 modules, 65492 kernel declarations
+
+Kernel replay of the complete local library and the LP clients
+PASS 4332 modules, 67664 kernel declarations
+
+Audit.lean
+Checked 3997 modules, 55189 declarations, 28840 theorem declarations (including generated auxiliaries).
+
+Compatibility/LinearProgramming/Audit.lean
+Holant.full_dichotomy depends on [propext, Classical.choice, Quot.sound]
+Holant.finite_domain_dichotomy depends on [propext, Classical.choice, Quot.sound]
+Holant.matched_dichotomy depends on [propext, Classical.choice, Quot.sound]
+Holant.uniform_terminal_evaluation depends on [propext, Classical.choice, Quot.sound]
+Holant.evaluation_dichotomy depends on [propext, Classical.choice, Quot.sound]
+Holant.terminal_evaluation depends on [propext, Classical.choice, Quot.sound]
+Holant.Compatibility.solver depends on [propext, Classical.choice, Quot.sound]
+Holant.uniform_residue_evaluation depends on [propext, Classical.choice, Quot.sound]
+Holant.Oracle.Modular.UniformResidue.full_of_uniform depends on [propext, Classical.choice, Quot.sound]
+Holant.hard_alternative depends on [propext, Classical.choice, Quot.sound]
+Holant.connected_dichotomy depends on [propext, Classical.choice, Quot.sound]
+Holant.structural_dichotomy depends on [propext, Classical.choice, Quot.sound]
+Holant.classification_machine depends on [propext, Classical.choice, Quot.sound]
+Holant.structural_iff_full depends on [propext, Classical.choice, Quot.sound]
+Holant.Structure.cell_partition depends on [propext, Classical.choice, Quot.sound]
+Holant.BinaryFactors.P_iff depends on [propext, Classical.choice, Quot.sound]
+Holant.BinaryFactors.failure_indecomposable depends on [propext, Classical.choice, Quot.sound]
+Holant.Oracle.Recognition.column_inFP depends on [propext, Classical.choice, Quot.sound]
+Holant.Oracle.Recognition.decisionCode_injective depends on [propext, Classical.choice, Quot.sound]
+Holant.Many.connected_integer_equations depends on [propext, Classical.choice, Quot.sound]
+Holant.Many.directed_iff_connected_complex depends on [propext, Classical.choice, Quot.sound]
+Holant.Many.finite_connected_tests_complex depends on [propext, Classical.choice, Quot.sound]
+Holant.Directed.bouquet_homogeneous_integer_equations depends on [propext, Classical.choice, Quot.sound]
+Holant.recognition_dichotomy depends on [propext, Classical.choice, Quot.sound]
+Holant.Oracle.Recognition.input_exists depends on [propext, Classical.choice, Quot.sound]
+Holant.Directed.bouquet_integer_equations depends on [propext, Classical.choice, Quot.sound]
+Holant.Directed.format_integer_equations depends on [propext, Classical.choice, Quot.sound]
+Holant.finite_format_dichotomy depends on [propext, Classical.choice, Quot.sound]
+Holant.Many.directed_iff_connected depends on [propext, Classical.choice, Quot.sound]
+Holant.Many.connected_obstruction depends on [propext, Classical.choice, Quot.sound]
+Holant.Many.finite_connected_tests depends on [propext, Classical.choice, Quot.sound]
+'Holant.full_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.matched_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.connected_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.finite_format_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.uniform_residue_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.recognition_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.classification_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.structural_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AuditTerminal.lean
+Checked 3812 modules, 53278 declarations, 27847 theorem declarations (including generated auxiliaries).
+Holant.FullDichotomy : Prop
+'Holant.full_iff_easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.hard_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Blocks.sharedFibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Blocks.frame_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Blocks.frame_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Routing.Panel.terminalRoute_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Routing.terminal_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Channel.Filtration.Data.TerminalLineAlphabet.packetCodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Holant.Channel.Filtration.Data.TerminalLineAlphabet.read_packet_code' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Holant.Channel.Filtration.Data.PhysicalLayout.HeadPacketReads.answer_of_comparisons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Holant.Oracle.Chart.JointFrame.Book.sectorFrames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Channel.Filtration.Physical.contraction_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Channel.Filtration.Data.terminalSectorValue_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Chart.JointFrame.Aligned.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Transfer.NativeActual.nativeTrace_of_joint_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Holant.Quadratic.Mixed.WeylNetwork.Fibre.Placed.clear_iff_joint_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Holant.Oracle.Blocks.jointTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Blocks.generateTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Blocks.ofTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Channel.Filtration.Data.InputData.access_terminalFibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Holant.Channel.Filtration.Data.InputData.read_terminal_native_pair_projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Holant.Oracle.Modular.compile_label_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Modular.compile_cut_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Modular.exists_evaluation_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Modular.with_fixed_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Modular.UniformNormalMenus.compile_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Many.pass_iff_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Many.matched_iff_liveWhole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Many.Representative.hard_on_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.easy_of_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.hard_of_unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.uniform_terminal_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.terminal_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.dichotomy_using_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Modular.UniformResidue.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Modular.UniformResidue.full_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Modular.UniformResidue.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holant.Oracle.Modular.UniformResidue.admissible_of_matched' depends on axioms: [propext, Classical.choice, Quot.sound]

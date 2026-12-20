@@ -9,11 +9,11 @@ Yuxuan Zhou
 
 ## Lean formalization
 
-**Only the #P-hardness direction is complete in Lean.** The available token budget limited this release to that direction. The polynomial-time algorithm for every passing alphabet and the full dichotomy remain to be formalized.
+[Holant.full_dichotomy](dichotomy/lean/Compatibility/LinearProgramming/Full.lean) proves both directions of the dichotomy for any nonempty finite domain and any fixed finite alphabet of ordered signatures with complex algebraic entries. Passing the directed four-port test gives polynomial-time exact evaluation. A failing test gives #P-hardness under polynomial-time Turing reductions, already on covers of a fixed connected graph.
 
-The main theorem [`Holant.hard_alternative`](dichotomy/lean/Holant/HardAlternative.lean) proves that failure of the directed test implies #P-hardness. The stronger local statement `Holant.hard_on_covers` proves hardness on the covers of **each** failing four-port gadget. Once the gadget is fixed, only the two sheet permutations vary.
+[The structural classification](dichotomy/lean/Holant/DichotomyClassification.lean) connects the proof to the framework's sixteen cells. The twelve cells in columns P, T and H are tractable. In column Q the directed test decides the branch. At fixed domain and indexed arities, the [classification algorithm](dichotomy/lean/Holant/RecognitionJoint.lean) also returns indices of smallest witnesses on failure.
 
-The [Lean project](dichotomy/lean/README.md) contains the proof, its dependencies, and instructions for reproducing the axiom audit.
+The [Lean project](dichotomy/lean/README.md) gives the theorem statements and verification commands. The complete proof uses the verified linear programming solver from [CountingLib](https://github.com/liuchliuch/countinglib/tree/ca1db2cbcb3119cdfe7f50ff5aa7cc073cb34680). The [audit record](dichotomy/lean/AUDIT_TERMINAL.txt) lists the kernel replay results and the axioms of the final theorems.
 
 ## Citation and license
 

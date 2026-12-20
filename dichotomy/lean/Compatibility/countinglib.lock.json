@@ -1,0 +1,23 @@
+{
+  "project": "https://github.com/liuchliuch/countinglib",
+  "commit": "ca1db2cbcb3119cdfe7f50ff5aa7cc073cb34680",
+  "files": {
+    "projects/partition-semantics/Counting/Model/Basic.lean": "67593d1247a0b1f3fb19512b226959b85faeff5f3cb092c009f3be4ff4654a1d",
+    "projects/partition-semantics/Counting/Model/Relabel.lean": "616bec2c3314f9d26141e154f048c21a6d020681d1d2a7e2992e1ee166b2c677",
+    "projects/partition-semantics/Counting/Model/FiniteSums.lean": "9de97f84289e6de03eef1856eb8a99eea1704f16e4d153baec1970abde0ee575",
+    "projects/partition-semantics/Counting/Gadget/Composition.lean": "ab7a4c898dbd3b5c6327919f11fdeb51d6dcf4a5eeba5b75b2eeac25149b7331",
+    "projects/complex-csp/ComplexCSP/Structure/MaltsevRelations.lean": "3ba19c1d1a4eeed5865d7e58d1492acf953db5b6423518dde8bd13cdbc169e2f",
+    "projects/complex-csp-classification/ComplexCSP/Structure/MaltsevWitness.lean": "0bfb5eaedd94f415f879fa99575897d1d5add4eaf431cc37ce1010ff3b68ed31",
+    "projects/complex-csp-classification/ComplexCSP/Structure/MaltsevWitnessPrefix.lean": "b3774f1d781e6386854eeb4853ae58d79580ebabf8cd578ebd2c2bebc668bf9c",
+    "projects/complex-csp-classification/ComplexCSP/Structure/MaltsevWitnessConstruction.lean": "574b4941d6a83dd643ae9d2fc09528c1e822de2d9b253dbf1b815ffbf69cf242",
+    "projects/complex-csp-classification/ComplexCSP/Structure/MaltsevWitnessClosure.lean": "8e2c29ae73cf25f9a92e9b23fca003032cede81b200b0f8fc14aa9774ca28597",
+    "projects/complex-csp-classification/ComplexCSP/Structure/MaltsevProjectedClosure.lean": "879df06a72d0ab597e4ad1c08394ad50538a72896954f90ecfa088db57cc8194",
+    "projects/complex-csp-classification/ComplexCSP/Structure/MaltsevWitnessUnion.lean": "947dcb605548c86a25b64ef01626535c514b3bf46062b928495aeb79cd0d4c23",
+    "projects/complex-csp-classification/ComplexCSP/Structure/MaltsevWitnessPin.lean": "65952cc2e562e1d433fb346a2b04415be2580226377a5a4ccbfaa5d234e9869d",
+    "projects/complex-csp-classification/ComplexCSP/Structure/MaltsevWitnessPinPrefix.lean": "b94ca2ef7f9ef39add5759af961a3a4e811d08df1a160f2d7340fc1c2def63b2",
+    "projects/complex-csp-classification/ComplexCSP/Structure/MaltsevWitnessPrefixClosure.lean": "ad3540f4386ad282a805e0bcccb0d619157fe6d91b83cc5c7f1b506d5cf3debc",
+    "projects/complex-csp-classification/ComplexCSP/Structure/MaltsevWitnessConstraint.lean": "90232686084149428fc34a15bcc6753eb2498edfeca432ad172fd29e97a26fae",
+    "projects/complex-csp-classification/ComplexCSP/Structure/MaltsevWitnessInsert.lean": "cc72573210a96823f331bce6296c585ca45d1a7c0023099676cd8d316846d35c",
+    "projects/complex-csp-classification/ComplexCSP/Structure/MaltsevCSPWitness.lean": "8038102f36f60602f284e3ca2314d10b1b1d5b671a49038498fe4b443b1ea7e6"
+  }
+}

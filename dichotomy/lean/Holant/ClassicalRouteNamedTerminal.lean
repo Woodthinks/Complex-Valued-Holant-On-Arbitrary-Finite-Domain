@@ -1,0 +1,118 @@
+import Holant.ClassicalRouteNamedHistory
+import Holant.ClassicalRouteActualTerminal
+
+/-! Terminal models for the actual physical history using the names emitted
+by the numerical terminal scan. -/
+
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+noncomputable section
+
+namespace Holant.Pauli.Sites.Selection.NumberedHistory
+
+open Matrix Channel Cook.Directed ClassicalSum.Cycle Oracle.Transfer Oracle.Chart.Transfer
+  ClassicalSum ClassicalSum.Family Route Display Slot.Toral
+open scoped Classical
+
+attribute [local instance] tupleSort Family.tupleEq Catalog.occupiedTuple
+
+variable {α D V X Y K L : Type} [Fintype α] [DecidableEq α] [Fintype D] [DecidableEq D] [Nonempty D]
+  {G : Bundle α} {S : Set (Gate G D)} [Fintype V] [Field K] [DecidableEq K] [Field L]
+  {I : V → Type} [∀ v,Fintype (I v)] [∀ v,DecidableEq (I v)]
+  {N : Sites S I (fun _ => D)} {W : N.Selection} {he : ∀ p,N.e p = Equiv.refl D} {n : ℕ}
+  {f : ∀ v, Change.Config (Local I (fun _ => D) v) → ℂ}
+  (path : NumberedHistory W he n) (name : BlockNames W (Fintype.card D))
+  (H : Pauli.Physical S) (hf : W.Flat f)
+  (enter : X → (path.namedStart name H).labels)
+  (visit : ∀ i, X → (path.namedStep name H hf i).labels)
+  {B : Oracle.Transfer.Visits Y (Fintype.card D) (Fintype.card (D × D)) K n}
+
+local notation "A" => path.namedSchedule name H hf enter visit
+local notation "e" => matrixAlphabet D
+
+def namedSpinPassage (rows : path.ArithmeticRows B) (frame : W.Formal → SpinFrame D L) :
+    SpinPassage S D L A B where
+  cert := path.namedLists name H hf enter visit
+  model := ⟨rows.sector ∘ path.site,rows.initial,rows.entry⟩
+  hermitian i := Route.padSectors_hermitian (W.edgeSectors_sectors (path.site 0))
+    (name (path.site 0)) e i
+  frame := frame ∘ path.site
+
+omit [DecidableEq K] in
+theorem namedSpinPassage_closed (ν : Descent.Place L) (ι : K →+* L)
+    (rows : path.ArithmeticRows B) (frame : W.Formal → SpinFrame D L)
+    (returns : path.site (Fin.last _) = path.site 0) :
+    ((path.namedSpinPassage name H hf enter visit rows frame).passage e
+      ν.A.subtype ν.reduce ι Subtype.val_injective).Closed := by
+  refine ⟨?_,?_,?_,rows.orth (path.site 0)⟩
+  · change W.routePlacement (path.site (Fin.last _)) = W.routePlacement (path.site 0)
+    rw [returns]
+  · change frame (path.site (Fin.last _)) = frame (path.site 0)
+    rw [returns]
+  · change rows.sector (path.site (Fin.last _)) = rows.sector (path.site 0)
+    rw [returns]
+
+variable (P : SpinPassage S D L (path.namedSchedule name H hf enter visit) B) (ν : Descent.Place L) (ι : K →+* L)
+
+local notation "Pass" => P.passage e ν.A.subtype ν.reduce ι Subtype.val_injective
+
+def namedTerminalModels (m : (Pass).Local) (ending : (Pass).Closed)
+    (returns : path.site (Fin.last _) = path.site 0)
+    (spin : P.SpinBlocks e ι)
+    (chart : ∀ t : (W.item (path.site 0).1).J, SlotFrameRead ν (P.frame 0).1 (pointAt (path.site 0) t))
+    (localLift : ∀ {a b : W.Point} {M : Matrix (SpaceAt a) (SpaceAt b) ℂ}, W.Leap f a b M →
+      ∃ c : ℂ, ∃ M' N', c ≠ 0 ∧ Along ν ((normFactor (c • M))⁻¹ • (c • M)) M' ∧ Along ν (c • M)ᴴ N') :
+    P.TerminalModel H m := by
+  refine SpinPassage.TerminalModel.ofSpinBlocks P H m ending spin ?_
+  intro a equal
+  let key := (A).schedule.key (Fin.last _) a
+  have reach := m.forward.linked (m.reverse H) (Fin.last _) a
+  have endpoints : key.1 = key.2.1 := reach.2.2.1.trans (equal.trans reach.2.2.2.1.symm)
+  let row := path.named_closed_row name H hf enter visit returns reach.1 endpoints
+  let t := row.choose
+  have actualRow := row.choose_spec.2
+  have h := P.linked_return H m ending.frame a
+  have read := Comparison.along_ofSpinFrames h
+  let T := (P.returnTransfer H m a).map ι
+  let g := (P.frame 0).2
+  have native : Nonempty (ClosedNativeReturn (g.matrixLift.reframe g.matrixLift T)) :=
+    actualRow.gauged_native hf (chart t) read localLift
+  let model := native.some.reframe g.inverseFrame
+  have undo : g.inverseFrame.matrixLift.reframe g.inverseFrame.matrixLift
+      (g.matrixLift.reframe g.matrixLift T) = T :=
+    g.matrixLift.undo_reframe g.matrixLift T
+  change ClosedNativeReturn T
+  exact undo ▸ model
+
+section Certificates
+
+variable [Fintype K]
+  {σ J : Type} {D' : σ → Type} [∀ u,Fintype (D' u)] [Fintype J] [DecidableEq J]
+  {s : J → σ} {catalog : Catalog S D'}
+  (rows : path.ArithmeticRows B) (frame : W.Formal → SpinFrame D L)
+
+local notation "Built" => path.namedSpinPassage name H hf enter visit rows frame
+local notation "Compared" => SpinPassage.passage Built e ν.A.subtype ν.reduce ι Subtype.val_injective
+local notation "wins" => terminalRegrouped (numberedRegroup e)
+
+include rows in
+theorem named_certified_native (returns : path.site (Fin.last _) = path.site 0)
+    (m : (Compared).Local) (spin : (Built).SpinBlocks e ι)
+    (chart : ∀ t : (W.item (path.site 0).1).J, SlotFrameRead ν (frame (path.site 0)).1 (pointAt (path.site 0) t))
+    (localLift : ∀ {a b : W.Point} {M : Matrix (SpaceAt a) (SpaceAt b) ℂ}, W.Leap f a b M →
+      ∃ c : ℂ, ∃ M' N', c ≠ 0 ∧ Along ν ((normFactor (c • M))⁻¹ • (c • M)) M' ∧ Along ν (c • M)ᴴ N')
+    (x : Tuple D' s → X) (y : Tuple D' s → Y)
+    (z : Tuple D' s → (B.schedule.withTerminal wins).Tokens)
+    (h : Route.Observes catalog s (path.namedMenus name H hf enter visit) x
+      (fun i a => (m.labels H i).symm (z a i)))
+    (hx : ∀ a, (A).schedule.available (x a)) (hy : ∀ a, B.schedule.available (y a))
+    (hk : ∀ a, Option.Rel (Compared).initial ((A).enter (x a)) (B.enter (y a)))
+    (ht : ∀ a i, Option.Rel ((Compared).localRel i) ((A).action i (x a)) (B.action i (y a))) :
+    Checks (catalog.family H) (ν.A.subtype.comp (residueDomain ν.reduce ι).subtype) (residueRestrict ν.reduce ι) s
+      (B.schedule.withTerminal wins) y z := by
+  let ending := path.namedSpinPassage_closed name H hf enter visit ν ι rows frame returns
+  let model := path.namedTerminalModels name H hf enter visit Built ν ι m ending returns spin chart localLift
+  exact (Built).certified H m ending (path.named_fit_start name H hf enter visit) model y z h hx hy hk ht
+
+end Certificates
+end Holant.Pauli.Sites.Selection.NumberedHistory
