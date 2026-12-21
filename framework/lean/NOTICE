@@ -1,0 +1,23 @@
+A Classification Framework for Complex-Valued Holant Problems on Arbitrary Finite Fields
+Yuxuan Zhou, 2026
+
+The files under Holant/ and Compatibility/Replay.lean come from
+dichotomy/lean/. The verification and audit drivers adapt the same
+project. See DICHOTOMY.sha256 for the list of unchanged source files.
+
+Original notice for the reused code follows.
+
+Formal developments for Complex-Valued Holant on Arbitrary Finite Domains
+Copyright 2026 Yuxuan Zhou
+
+The original Lean source code, verification scripts, and repository
+documentation are licensed under the Apache License, Version 2.0.
+
+Yuxuan Zhou retains copyright in the accompanying manuscript,
+"A Dichotomy for Complex-Valued Holant Problems on Every Finite Domain".
+The manuscript, including its LaTeX source, bibliography, and PDF, is
+excluded from this software license.
+
+External dependencies, including Lean, Mathlib, and the CountingLib
+components used by the compatibility checks, retain their respective
+license terms and copyright notices.
